@@ -1,0 +1,21 @@
+@startuml
+title Context Diagram
+
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Component.puml
+
+Person(user, "Собственник", "Собственник или жилец")
+
+System(PropDevelopmentSystem, "Группа сервисов ЖКХ")
+
+System_Ext(api_domofon, "Умный домофон")
+System_Ext(api_barrier, "Умный шлагбаум")
+'System(bank, "Automation Bank System", "Internal automation bank system")
+
+Rel(user, PropDevelopmentSystem, "Авторизируется и управляет устройствами")
+
+Rel(PropDevelopmentSystem, api_domofon, "Отправляет команды на открытие домофона, отправлят биометрию лица")
+Rel(PropDevelopmentSystem, api_barrier, "Отправляет информацию о номерах авто")
+
+@enduml
